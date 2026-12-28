@@ -2,266 +2,1386 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101329">
 
-    <meta name="description" content="Numérique Proximité Bénin : maintenance informatique, dépannage, assistance numérique et développement web.">
+<title>Numérique Proximité Bénin | Votre partenaire numérique</title>
+<meta name="description" content="Numérique Proximité Bénin : maintenance informatique, dépannage, assistance numérique, création de sites web et streaming.">
+<meta name="keywords" content="maintenance informatique, dépannage, développement web, assistance numérique, Bénin, Porto-Novo">
+<meta property="og:title" content="Numérique Proximité Bénin">
+<meta property="og:description" content="Le numérique à votre portée. Découvrez nos services et contactez-nous.">
+<meta property="og:type" content="website">
 
-    <title>Numérique Proximité Bénin | Solutions numériques</title>
+<style>
+:root {
+  --navy: #101329;
+  --navy2: #171d3b;
+  --green: #24c982;
+  --green2: #12a96b;
+  --white: #ffffff;
+  --muted: #a9b1c8;
+  --light: #f5f8fc;
+  --border: rgba(255,255,255,.11);
+  --shadow: 0 25px 70px rgba(4,12,35,.20);
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            color: #172033;
-            background: #ffffff;
-            line-height: 1.6;
-        }
+body {
+  font-family: Inter, Arial, sans-serif;
+  color: var(--navy);
+  overflow-x: hidden;
+  background: var(--white);
+}
 
-        header {
-            background: #101d35;
-            color: white;
-            padding: 20px 8%;
-        }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+button, input, textarea, select {
+  font: inherit;
+}
 
-        .logo {
-            font-size: 20px;
-            font-weight: bold;
-        }
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 18px;
-        }
+.green { color: var(--green); }
 
-        .hero {
-            background: #101d35;
-            color: white;
-            padding: 100px 8%;
-            text-align: center;
-        }
+/* HEADER */
 
-        .hero h1 {
-            font-size: 42px;
-            margin-bottom: 20px;
-        }
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(16,19,41,.86);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
 
-        .hero p {
-            max-width: 650px;
-            margin: auto;
-            color: #d5dfef;
-        }
+.navbar {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
 
-        .btn {
-            display: inline-block;
-            margin-top: 28px;
-            padding: 13px 25px;
-            background: #20a568;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-        }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+}
 
-        section {
-            padding: 70px 8%;
-        }
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  background: rgba(36,201,130,.12);
+  border: 1px solid rgba(36,201,130,.3);
+  font-size: 23px;
+}
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 35px;
-        }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  color: #dce2f0;
+  font-size: 13px;
+}
 
-        .section-title h2 {
-            font-size: 30px;
-            color: #101d35;
-        }
+.nav-links a {
+  transition: .3s;
+}
 
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-        }
+.nav-links a:hover {
+  color: var(--green);
+}
 
-        .service {
-            padding: 25px;
-            border: 1px solid #e4e9f0;
-            border-radius: 10px;
-            background: #ffffff;
-        }
+.nav-cta, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--green);
+  color: #071b14;
+  padding: 13px 21px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 13px;
+  transition: .3s;
+  border: 0;
+  cursor: pointer;
+}
 
-        .service h3 {
-            color: #168b58;
-            margin-bottom: 12px;
-        }
+.nav-cta:hover, .btn:hover {
+  background: #55e5a7;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(36,201,130,.25);
+}
 
-        .about {
-            background: #f3f6fa;
-            text-align: center;
-        }
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
 
-        .about p {
-            max-width: 750px;
-            margin: auto;
-        }
+/* HERO */
 
-        .contact {
-            text-align: center;
-        }
+.hero {
+  min-height: 740px;
+  padding: 155px 0 100px;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(36,201,130,.15), transparent 35%),
+    radial-gradient(ellipse at 10% 90%, rgba(80,100,255,.14), transparent 35%),
+    linear-gradient(135deg,#101329,#151c3a 60%,#101329);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
 
-        footer {
-            background: #101d35;
-            color: white;
-            text-align: center;
-            padding: 22px;
-        }
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(36,201,130,.12);
+  border-radius: 50%;
+  top: 100px;
+  right: -170px;
+  box-shadow: 0 0 0 55px rgba(36,201,130,.025),
+              0 0 0 110px rgba(36,201,130,.02);
+}
 
-        @media (max-width: 600px) {
-            .hero {
-                padding: 70px 6%;
-            }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 65px;
+  position: relative;
+  z-index: 2;
+}
 
-            .hero h1 {
-                font-size: 31px;
-            }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  background: rgba(36,201,130,.1);
+  border: 1px solid rgba(36,201,130,.22);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
 
-            nav {
-                justify-content: center;
-            }
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--green);
+}
 
-            nav a {
-                margin: 0 7px;
-            }
-        }
-    </style>
+.hero h1 {
+  font-size: clamp(38px,5.3vw,65px);
+  line-height: 1.12;
+  letter-spacing: -2.4px;
+  margin-bottom: 23px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero-description {
+  color: #bdc7dd;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.3);
+  color: white;
+  padding: 13px 21px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn-outline:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-3px);
+}
+
+.hero-note {
+  margin-top: 32px;
+  color: #9da9c2;
+  font-size: 12px;
+}
+
+.hero-note strong { color: white; }
+
+.hero-visual {
+  position: relative;
+  perspective: 1000px;
+}
+
+.hero-image {
+  height: 420px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 35px 90px rgba(0,0,0,.4);
+  transform: rotateY(-7deg) rotateX(3deg);
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-card {
+  position: absolute;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(18px);
+  padding: 16px 19px;
+  border-radius: 13px;
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+.float-card.one {
+  bottom: 32px;
+  left: -38px;
+}
+
+.float-card.two {
+  top: 35px;
+  right: -30px;
+}
+
+.float-card strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.float-card small {
+  color: #c5cee0;
+  font-size: 10px;
+}
+
+.float-icon {
+  color: var(--green);
+  font-size: 20px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotateY(-7deg) rotateX(3deg); }
+  50% { transform: translateY(-13px) rotateY(-3deg) rotateX(2deg); }
+}
+
+/* TRUST BAR */
+
+.trust {
+  background: #fff;
+  padding: 24px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.trust-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  color: #536078;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.trust-item span {
+  color: var(--green2);
+  margin-right: 7px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 105px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 50px;
+}
+
+.section-label {
+  color: var(--green2);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px,4vw,43px);
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  color: var(--navy);
+}
+
+.section-heading p {
+  color: #68748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--light);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: white;
+  padding: 29px 23px;
+  border-radius: 15px;
+  border: 1px solid #e9edf4;
+  transition: .4s;
+  transform-style: preserve-3d;
+}
+
+.service-card:hover {
+  transform: translateY(-9px) rotateX(2deg);
+  box-shadow: 0 22px 45px rgba(16,19,41,.09);
+  border-color: rgba(36,201,130,.5);
+}
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eafaf3;
+  color: #0ca76a;
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+
+.service-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #738096;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.service-number {
+  display: block;
+  color: #b9c2d0;
+  font-size: 11px;
+  margin-top: 23px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.about-images {
+  position: relative;
+  padding: 0 20px 30px 0;
+}
+
+.about-main {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.about-small {
+  position: absolute;
+  width: 48%;
+  height: 165px;
+  object-fit: cover;
+  right: -10px;
+  bottom: 0;
+  border: 7px solid white;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.about-content h2 {
+  font-size: clamp(30px,4vw,42px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -1.4px;
+}
+
+.about-content p {
+  color: #6e7b91;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.about-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.point {
+  font-size: 12px;
+  font-weight: 700;
+  color: #26324a;
+}
+
+.point span {
+  color: var(--green2);
+  margin-right: 7px;
+}
+
+/* PROCESS */
+
+.process {
+  background: var(--navy);
+  color: white;
+}
+
+.process .section-heading h2 { color: white; }
+.process .section-heading p { color: var(--muted); }
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.process-card {
+  padding: 30px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  transition: .3s;
+}
+
+.process-card:hover {
+  background: rgba(36,201,130,.08);
+  transform: translateY(-6px);
+}
+
+.process-card .number {
+  color: var(--green);
+  font-size: 29px;
+  font-weight: 900;
+  margin-bottom: 17px;
+}
+
+.process-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.process-card p {
+  color: #aeb9d0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+  background: white;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.project {
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  background: #101329;
+  min-height: 270px;
+}
+
+.project img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+  transition: .6s;
+}
+
+.project:hover img {
+  transform: scale(1.08);
+  opacity: .65;
+}
+
+.project-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px 20px;
+  background: linear-gradient(transparent,rgba(7,12,30,.94));
+  color: white;
+}
+
+.project-caption h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.project-caption p {
+  color: #c8d0df;
+  font-size: 11px;
+}
+
+/* CTA */
+
+.cta {
+  padding: 80px 0;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(36,201,130,.2),transparent 30%),
+    linear-gradient(120deg,#101329,#1a2850);
+  color: white;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: clamp(30px,4vw,43px);
+  margin-bottom: 16px;
+}
+
+.cta p {
+  color: #c2cce0;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: auto;
+}
+
+.cta .btn { margin-top: 27px; }
+
+/* CONTACT */
+
+.contact {
+  background: var(--light);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-info {
+  background: var(--navy);
+  color: white;
+  padding: 34px;
+  border-radius: 17px;
+}
+
+.contact-info h3 {
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+
+.contact-info > p {
+  color: #b8c2d7;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 27px;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 0;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.contact-line .icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: rgba(36,201,130,.12);
+  color: var(--green);
+  display: grid;
+  place-items: center;
+}
+
+.contact-line small {
+  display: block;
+  color: #aeb9d0;
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.contact-line strong {
+  font-size: 12px;
+}
+
+.contact-form {
+  background: white;
+  padding: 35px;
+  border-radius: 17px;
+  box-shadow: 0 10px 40px rgba(16,19,41,.05);
+}
+
+.contact-form h3 {
+  font-size: 21px;
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #37435b;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  border: 1px solid #e1e6ee;
+  background: #fbfcfe;
+  border-radius: 8px;
+  padding: 13px;
+  outline: none;
+  font-size: 12px;
+  color: var(--navy);
+  transition: .2s;
+}
+
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(36,201,130,.1);
+}
+
+.field textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.contact-form .btn {
+  width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+  background: #0b0e20;
+  color: white;
+  padding: 55px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 45px;
+  padding-bottom: 38px;
+}
+
+.footer-about p {
+  color: #9da8c1;
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 320px;
+  margin-top: 18px;
+}
+
+.footer-column h4 {
+  font-size: 13px;
+  margin-bottom: 19px;
+  color: white;
+}
+
+.footer-column a {
+  display: block;
+  color: #aeb8cd;
+  font-size: 12px;
+  margin-bottom: 13px;
+  transition: .3s;
+}
+
+.footer-column a:hover {
+  color: var(--green);
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #8490aa;
+  font-size: 11px;
+}
+
+/* WHATSAPP */
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 23px;
+  width: 58px;
+  height: 58px;
+  background: #20c879;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  z-index: 900;
+  box-shadow: 0 8px 28px rgba(32,200,121,.4);
+  transition: .3s;
+  animation: pulse 2.5s infinite;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.12);
+}
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 8px 28px rgba(32,200,121,.35); }
+  50% { box-shadow: 0 8px 38px rgba(32,200,121,.65); }
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+  .hero-grid { gap: 35px; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .hero-image { height: 350px; }
+}
+
+@media(max-width:760px) {
+  .navbar { min-height: 68px; }
+  .menu-toggle { display: block; }
+  .nav-cta { display: none; }
+
+  .nav-links {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    padding: 22px 5%;
+    background: #101329;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .hero { padding: 125px 0 80px; }
+  .hero-grid, .about-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 { letter-spacing: -1.5px; }
+  .hero-visual { margin: 25px 10px 0; }
+  .hero-image { height: 310px; transform: none; }
+  .float-card.one { left: -10px; bottom: 15px; }
+  .float-card.two { right: -10px; top: 15px; }
+
+  .section { padding: 75px 0; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { gap: 45px; }
+  .about-main { height: 330px; }
+  .process-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-about { grid-column: 1/-1; }
+}
+
+@media(max-width:480px) {
+  .container { width: 91%; }
+  .brand { font-size: 13px; }
+  .brand-icon { width: 37px; height: 37px; }
+  .hero h1 { font-size: 39px; }
+  .hero-description { font-size: 14px; }
+  .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+  .service-card { padding: 25px; }
+  .about-points { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .contact-form, .contact-info { padding: 25px 20px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-about { grid-column: auto; }
+  .footer-bottom { flex-direction: column; }
+  .trust-inner { justify-content: flex-start; padding-left: 5px; }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <nav>
-            <div class="logo">Numérique Proximité Bénin</div>
+<header>
+  <div class="container navbar">
+    <a href="#accueil" class="brand">
+      <span class="brand-icon">✦</span>
+      <span>NUMÉRIQUE <span class="green">PROXIMITÉ</span></span>
+    </a>
 
-            <div>
-                <a href="#accueil">Accueil</a>
-                <a href="#services">Services</a>
-                <a href="#apropos">À propos</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
+    <nav class="nav-links" id="navLinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#apropos">À propos</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-    <main>
+    <a class="nav-cta" href="https://wa.me/2290197631121?text=Bonjour%20Num%C3%A9rique%20Proximit%C3%A9%20B%C3%A9nin" target="_blank" rel="noopener">Parlons de votre projet ↗</a>
 
-        <section class="hero" id="accueil">
-            <h1>Le numérique à votre portée</h1>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+  </div>
+</header>
 
-            <p>
-                Numérique Proximité Bénin vous accompagne
-                dans vos besoins informatiques et numériques.
-                Des solutions accessibles, pratiques et adaptées
-                à vos activités.
-            </p>
+<main>
 
-            <a href="#services" class="btn">
-                Découvrir nos services
-            </a>
-        </section>
+<!-- ACCUEIL -->
 
-        <section id="services">
-            <div class="section-title">
-                <h2>Nos services</h2>
-                <p>Des solutions pour tous vos besoins numériques.</p>
-            </div>
+<section class="hero" id="accueil">
+  <div class="container hero-grid">
 
-            <div class="services">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span> VOTRE PARTENAIRE NUMÉRIQUE</div>
 
-                <div class="service">
-                    <h3>Maintenance informatique</h3>
-                    <p>
-                        Entretien, réparation, installation
-                        de logiciels et dépannage informatique.
-                    </p>
-                </div>
+      <h1>Le numérique à votre <span>portée.</span></h1>
 
-                <div class="service">
-                    <h3>Assistance numérique</h3>
-                    <p>
-                        Accompagnement et assistance pour
-                        résoudre vos difficultés numériques.
-                    </p>
-                </div>
+      <p class="hero-description">
+        Nous vous accompagnons dans vos défis technologiques.
+        Maintenance informatique, assistance numérique et
+        développement web : trouvons ensemble la solution
+        adaptée à vos besoins.
+      </p>
 
-                <div class="service">
-                    <h3>Développement web</h3>
-                    <p>
-                        Création de sites web et solutions
-                        numériques adaptées à vos projets.
-                    </p>
-                </div>
+      <div class="hero-actions">
+        <a href="#services" class="btn">Découvrir nos services →</a>
+        <a href="#contact" class="btn-outline">Nous contacter</a>
+      </div>
 
-                <div class="service">
-                    <h3>Streaming en direct</h3>
-                    <p>
-                        Accompagnement technique pour vos
-                        diffusions et événements en direct.
-                    </p>
-                </div>
+      <div class="hero-note">
+        <strong>Numérique Proximité Bénin</strong> ·
+        Des solutions numériques accessibles.
+      </div>
+    </div>
 
-            </div>
-        </section>
+    <div class="hero-visual reveal">
+      <img class="hero-image"
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85"
+        alt="Ordinateur et environnement de développement informatique">
 
-        <section class="about" id="apropos">
-            <div class="section-title">
-                <h2>À propos de nous</h2>
-            </div>
+      <div class="float-card one">
+        <span class="float-icon">✦</span>
+        <strong>Solutions numériques</strong>
+        <small>Adaptées à vos besoins</small>
+      </div>
 
-            <p>
-                Numérique Proximité Bénin est une initiative
-                dédiée à rendre les services numériques
-                plus accessibles. Notre mission est
-                d'accompagner les particuliers et les
-                professionnels dans l'utilisation des
-                technologies.
-            </p>
-        </section>
+      <div class="float-card two">
+        <strong>Assistance informatique</strong>
+        <small>Un accompagnement de proximité</small>
+      </div>
+    </div>
 
-        <section class="contact" id="contact">
-            <div class="section-title">
-                <h2>Besoin d'une solution numérique ?</h2>
-                <p>
-                    Contactez Numérique Proximité Bénin
-                    pour présenter votre besoin et demander
-                    un devis.
-                </p>
-                <a href="mailto:" class="btn">
-                    Nous contacter
-                </a>
-            </div>
-        </section>
+  </div>
+</section>
 
-    </main>
+<!-- AVANTAGES -->
 
-    <footer>
-        <p>
-            © 2026 Numérique Proximité Bénin.
-            Tous droits réservés.
+<div class="trust">
+  <div class="container trust-inner">
+    <div class="trust-item"><span>✦</span> Maintenance informatique</div>
+    <div class="trust-item"><span>✦</span> Assistance numérique</div>
+    <div class="trust-item"><span>✦</span> Développement web</div>
+    <div class="trust-item"><span>✦</span> Solutions digitales</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="section services" id="services">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-label">NOS EXPERTISES</div>
+      <h2>Des services pour simplifier votre <span class="green">quotidien.</span></h2>
+      <p>Nous mettons les technologies au service de vos activités, de vos projets et de vos ambitions.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card reveal">
+        <div class="service-icon">⌘</div>
+        <h3>Maintenance informatique</h3>
+        <p>Diagnostic, entretien, installation de logiciels, configuration et dépannage de vos ordinateurs.</p>
+        <span class="service-number">01 / MAINTENANCE</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">◈</div>
+        <h3>Assistance numérique</h3>
+        <p>Accompagnement dans l'utilisation de vos outils numériques et résolution de difficultés informatiques.</p>
+        <span class="service-number">02 / ASSISTANCE</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">⌘</div>
+        <h3>Développement web</h3>
+        <p>Conception de sites web modernes, interfaces adaptées aux mobiles et solutions numériques.</p>
+        <span class="service-number">03 / WEB</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">◉</div>
+        <h3>Streaming en direct</h3>
+        <p>Accompagnement technique pour préparer et réaliser vos diffusions et événements en direct.</p>
+        <span class="service-number">04 / STREAMING</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+
+<section class="section" id="apropos">
+  <div class="container about-grid">
+
+    <div class="about-images reveal">
+      <img class="about-main"
+        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85"
+        alt="Travail collaboratif autour de solutions technologiques">
+
+      <img class="about-small"
+        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=85"
+        alt="Composants électroniques">
+    </div>
+
+    <div class="about-content reveal">
+      <div class="section-label">QUI SOMMES-NOUS ?</div>
+      <h2>La technologie doit être une <span class="green">opportunité.</span></h2>
+
+      <p>
+        Numérique Proximité Bénin est une initiative dédiée
+        à rendre les services numériques plus accessibles.
+      </p>
+
+      <p>
+        Notre mission est d'accompagner les particuliers et
+        les professionnels dans leurs besoins informatiques,
+        en proposant des solutions pratiques et adaptées.
+      </p>
+
+      <div class="about-points">
+        <div class="point"><span>✓</span> Écoute des besoins</div>
+        <div class="point"><span>✓</span> Solutions adaptées</div>
+        <div class="point"><span>✓</span> Accompagnement</div>
+        <div class="point"><span>✓</span> Proximité</div>
+      </div>
+
+      <a href="#contact" class="btn">Discutons de votre besoin →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+
+<section class="section process">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-label">NOTRE APPROCHE</div>
+      <h2>Votre besoin, notre priorité.</h2>
+      <p>Un processus simple pour vous accompagner dans vos projets numériques.</p>
+    </div>
+
+    <div class="process-grid">
+
+      <article class="process-card reveal">
+        <div class="number">01</div>
+        <h3>Vous nous contactez</h3>
+        <p>Présentez-nous votre difficulté, votre besoin ou votre projet numérique.</p>
+      </article>
+
+      <article class="process-card reveal">
+        <div class="number">02</div>
+        <h3>Nous étudions votre besoin</h3>
+        <p>Nous échangeons avec vous pour comprendre la situation et envisager une solution adaptée.</p>
+      </article>
+
+      <article class="process-card reveal">
+        <div class="number">03</div>
+        <h3>Nous vous accompagnons</h3>
+        <p>Nous définissons ensemble les prochaines étapes et les modalités d'intervention.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS -->
+
+<section class="section portfolio" id="realisations">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-label">NOTRE UNIVERS</div>
+      <h2>La technologie en <span class="green">action.</span></h2>
+      <p>Découvrez les domaines dans lesquels nous pouvons vous accompagner.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <article class="project reveal">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Maintenance informatique">
+        <div class="project-caption">
+          <h3>Maintenance informatique</h3>
+          <p>Diagnostic et solutions techniques</p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Développement web">
+        <div class="project-caption">
+          <h3>Développement web</h3>
+          <p>Présence numérique et sites web</p>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80" alt="Production et streaming">
+        <div class="project-caption">
+          <h3>Streaming et diffusion</h3>
+          <p>Solutions de diffusion en direct</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p style="text-align:center;color:#8490a5;font-size:11px;margin-top:22px;">
+      Visuels illustratifs des domaines de service, et non des réalisations clients.
+    </p>
+  </div>
+</section>
+
+<!-- APPEL À L'ACTION -->
+
+<section class="cta">
+  <div class="container reveal">
+    <div class="section-label">PASSER À L'ACTION</div>
+    <h2>Un projet numérique en tête ?</h2>
+    <p>
+      Que vous ayez besoin d'une assistance informatique,
+      d'un site web ou d'une solution technique,
+      parlons-en.
+    </p>
+    <a class="btn"
+      href="https://wa.me/2290197631121?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20avec%20Num%C3%A9rique%20Proximit%C3%A9%20B%C3%A9nin."
+      target="_blank" rel="noopener">Discuter sur WhatsApp ↗</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-label">CONTACT</div>
+      <h2>Parlons de votre <span class="green">projet.</span></h2>
+      <p>Expliquez-nous votre besoin. Nous pourrons échanger directement sur WhatsApp.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info reveal">
+        <h3>Restons en contact.</h3>
+        <p>Nous sommes disponibles pour échanger sur vos besoins numériques et vos projets.</p>
+
+        <div class="contact-line">
+          <div class="icon">✆</div>
+          <div>
+            <small>Téléphone / WhatsApp</small>
+            <strong>+229 01 97 63 11 21</strong>
+          </div>
+        </div>
+
+        <div class="contact-line">
+          <div class="icon">⌖</div>
+          <div>
+            <small>Zone de proximité</small>
+            <strong>Porto-Novo et environs, Bénin</strong>
+          </div>
+        </div>
+
+        <div class="contact-line">
+          <div class="icon">◈</div>
+          <div>
+            <small>Nos domaines</small>
+            <strong>Informatique et solutions numériques</strong>
+          </div>
+        </div>
+
+        <a class="btn" style="margin-top:25px;width:100%;"
+          href="https://wa.me/2290197631121?text=Bonjour%20Num%C3%A9rique%20Proximit%C3%A9%20B%C3%A9nin"
+          target="_blank" rel="noopener">Ouvrir WhatsApp ↗</a>
+      </div>
+
+      <form class="contact-form reveal" id="quoteForm">
+        <h3>Demander un devis</h3>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Votre nom *</label>
+            <input id="name" name="name" type="text" placeholder="Votre nom" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Votre téléphone *</label>
+            <input id="phone" name="phone" type="tel" placeholder="Votre numéro" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="service">Service souhaité *</label>
+          <select id="service" name="service" required>
+            <option value="">Sélectionnez un service</option>
+            <option>Maintenance informatique</option>
+            <option>Assistance numérique</option>
+            <option>Développement web</option>
+            <option>Streaming en direct</option>
+            <option>Autre besoin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Décrivez votre besoin *</label>
+          <textarea id="message" name="message" placeholder="Expliquez-nous votre projet ou votre difficulté..." required></textarea>
+        </div>
+
+        <button class="btn" type="submit">Envoyer ma demande sur WhatsApp →</button>
+        <p style="font-size:10px;color:#8490a5;margin-top:12px;">
+          Votre demande sera préparée dans WhatsApp. Vous pourrez la vérifier avant de l'envoyer.
         </p>
-    </footer>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <a href="#accueil" class="brand">
+          <span class="brand-icon">✦</span>
+          <span>NUMÉRIQUE <span class="green">PROXIMITÉ</span></span>
+        </a>
+
+        <p>
+          Votre partenaire pour la maintenance informatique,
+          l'assistance numérique et les solutions web.
+          Le numérique à votre portée.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Navigation</h4>
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Nos services</a>
+        <a href="#apropos">À propos</a>
+        <a href="#realisations">Nos domaines</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Nos services</h4>
+        <a href="#services">Maintenance informatique</a>
+        <a href="#services">Assistance numérique</a>
+        <a href="#services">Développement web</a>
+        <a href="#services">Streaming en direct</a>
+        <a href="https://wa.me/2290197631121" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Numérique Proximité Bénin. Tous droits réservés.</span>
+      <span>Conçu avec soin pour le numérique.</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- BOUTON WHATSAPP FLOTTANT -->
+
+<a class="whatsapp-float"
+   href="https://wa.me/2290197631121?text=Bonjour%20Num%C3%A9rique%20Proximit%C3%A9%20B%C3%A9nin"
+   target="_blank" rel="noopener"
+   aria-label="Contacter Numérique Proximité Bénin sur WhatsApp">
+  ☎
+</a>
+
+<script>
+/* MENU MOBILE */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* ANIMATIONS AU DÉFILEMENT */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+/* FORMULAIRE WHATSAPP */
+
+document.getElementById("quoteForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !phone || !service || !message) {
+    alert("Veuillez remplir tous les champs.");
+    return;
+  }
+
+  const text =
+    "Bonjour Numérique Proximité Bénin !\n\n" +
+    "Je souhaite demander un devis.\n\n" +
+    "Nom : " + name + "\n" +
+    "Téléphone : " + phone + "\n" +
+    "Service : " + service + "\n" +
+    "Besoin : " + message;
+
+  const url = "https://wa.me/2290197631121?text=" + encodeURIComponent(text);
+
+  window.open(url, "_blank", "noopener");
+});
+
+/* ANNÉE AUTOMATIQUE */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
