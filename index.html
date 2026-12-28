@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Numérique Proximité Bénin : maintenance informatique, dépannage, assistance numérique et développement web.">
+
+    <title>Numérique Proximité Bénin | Solutions numériques</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #172033;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #101d35;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .hero {
+            background: #101d35;
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #d5dfef;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 13px 25px;
+            background: #20a568;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: #101d35;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .service {
+            padding: 25px;
+            border: 1px solid #e4e9f0;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .service h3 {
+            color: #168b58;
+            margin-bottom: 12px;
+        }
+
+        .about {
+            background: #f3f6fa;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        footer {
+            background: #101d35;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 70px 6%;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Numérique Proximité Bénin</div>
+
+            <div>
+                <a href="#accueil">Accueil</a>
+                <a href="#services">Services</a>
+                <a href="#apropos">À propos</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="accueil">
+            <h1>Le numérique à votre portée</h1>
+
+            <p>
+                Numérique Proximité Bénin vous accompagne
+                dans vos besoins informatiques et numériques.
+                Des solutions accessibles, pratiques et adaptées
+                à vos activités.
+            </p>
+
+            <a href="#services" class="btn">
+                Découvrir nos services
+            </a>
+        </section>
+
+        <section id="services">
+            <div class="section-title">
+                <h2>Nos services</h2>
+                <p>Des solutions pour tous vos besoins numériques.</p>
+            </div>
+
+            <div class="services">
+
+                <div class="service">
+                    <h3>Maintenance informatique</h3>
+                    <p>
+                        Entretien, réparation, installation
+                        de logiciels et dépannage informatique.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <h3>Assistance numérique</h3>
+                    <p>
+                        Accompagnement et assistance pour
+                        résoudre vos difficultés numériques.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <h3>Développement web</h3>
+                    <p>
+                        Création de sites web et solutions
+                        numériques adaptées à vos projets.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <h3>Streaming en direct</h3>
+                    <p>
+                        Accompagnement technique pour vos
+                        diffusions et événements en direct.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about" id="apropos">
+            <div class="section-title">
+                <h2>À propos de nous</h2>
+            </div>
+
+            <p>
+                Numérique Proximité Bénin est une initiative
+                dédiée à rendre les services numériques
+                plus accessibles. Notre mission est
+                d'accompagner les particuliers et les
+                professionnels dans l'utilisation des
+                technologies.
+            </p>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="section-title">
+                <h2>Besoin d'une solution numérique ?</h2>
+                <p>
+                    Contactez Numérique Proximité Bénin
+                    pour présenter votre besoin et demander
+                    un devis.
+                </p>
+                <a href="mailto:" class="btn">
+                    Nous contacter
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            © 2026 Numérique Proximité Bénin.
+            Tous droits réservés.
+        </p>
+    </footer>
+
+</body>
+</html>
